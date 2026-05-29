@@ -75,7 +75,8 @@ fn normalize_symbols(symbols: Vec<String>) -> Result<Vec<String>> {
 }
 
 async fn fetch_quotes(base_url: &str, token: &str, symbols: &[String]) -> Result<Value> {
-    let symbols_query = urlencoding::encode(&symbols.join(","));
+    let joined_symbols = symbols.join(",");
+    let symbols_query = urlencoding::encode(&joined_symbols);
     let base = base_url.trim_end_matches('/');
     let url = format!("{base}/marketdata/v1/quotes?symbols={symbols_query}");
 
